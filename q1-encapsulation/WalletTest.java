@@ -64,5 +64,8 @@ public class WalletTest {
         System.out.println("Full Phone: " + ama.getPhoneNumber());
         System.out.println("Masked Phone: " + ama.getMaskedPhone());
         System.out.println("toString output: " + ama);
+        
+    System.out.println("Ama wallet: " + ama);
+System.out.println("Kwame wallet: " + kwame);
     }
 }
