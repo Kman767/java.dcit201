@@ -37,7 +37,7 @@ public boolean deposit(double amount) {
     return true;
 }
 public boolean withdraw(double amount, String pin) {
-    if (!this.pin.equals(pin)) {
+    if (pin == null || !this.pin.equals(pin)){
         return false;    
     }
     if (amount <= 0 || amount > balance || withdrawnToday + amount > DAILY_LIMIT) {
@@ -48,8 +48,53 @@ public boolean withdraw(double amount, String pin) {
     transactionCount++;
     return true;
   }
-    
-    
+   public boolean transfer(MoMoWallet to, double amount, String pin) {
+    if (to == null || to == this || this.phoneNumber.equals(to.phoneNumber)) {
+        return false;
+    }
+    if (!this.withdraw(amount, pin)) {
+      return false;
+    }
+    if (!to.deposit(amount)) {
+      this.balance += amount;
+      this.withdrawnToday -= amount;
+      this.transactionCount--;
+      return false;
+    }
+    return true;
+  }
+  public boolean changePin(String oldPin, String newPin) {
+    if (oldPin == null || !this.pin.equals(oldPin)) {
+      return false;
+    }
+    if (newPin == null || !newPin.matches("\\d{4}")) {
+      return false;
+    }
+    this.pin = newPin;
+    return true;
+  }
+
+  public String getOwnerName() {
+    return ownerName;
+  }
+
+  public String getPhoneNumber() {
+    return phoneNumber;
+  }
+
+  public double getBalance() {
+    return balance;
+  }
+  public int getTransactionCount() {
+    return transactionCount;
+  }
+  public String getMaskedPhone() {
+    return phoneNumber.substring(0, 3) + "****" + phoneNumber.substring(7);
+  }
+  @Override
+  public String toString() {
+    return String.format("%s (%s): GHS %.2f", ownerName, getMaskedPhone(), balance);
+  }
 }
 
   
