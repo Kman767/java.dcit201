@@ -28,6 +28,14 @@ public class MoMoWallet {
   this.pin = pin;
   this.balance = 0;
 }
+public boolean deposit(double amount) {
+    if (amount <= 0) {
+        return false;    
+    }
+    balance += amount;
+    transactionCount++;
+    return true;
+}
 }
 
   
