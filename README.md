@@ -1,6 +1,6 @@
 # DCIT 201: Object-Oriented Programming – Assignment 3
 **Student ID:** 22442789  
-
+**Name: Klinsman Bill Ameyibor Ayim**
 ## Overview
 This repository contains Java solutions for Assignment 3 covering core Object-Oriented Programming concepts:
 * **q1-encapsulation:** Mobile money wallet implementation with phone number, PIN, and daily transaction limit validation.
